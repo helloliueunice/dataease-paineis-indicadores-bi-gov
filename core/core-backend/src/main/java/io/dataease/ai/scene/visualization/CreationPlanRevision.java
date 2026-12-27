@@ -1,0 +1,96 @@
+package io.dataease.ai.scene.visualization;
+
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import io.dataease.ai.engine.conversation.AiConversationScene.InvalidAnswer;
+import io.dataease.api.ai.conversation.AiVisualizationDtos.Open;
+import io.dataease.api.ai.conversation.AiVisualizationDtos.Plan;
+
+import java.util.Set;
+
+/** Reconstruct a creation follow-up before normal binding, permission and proposal validation. */
+final class CreationPlanRevision {
+    private static final Set<String> PRESENTATION = Set.of("name", "layout", "theme", "fontSize", "advice");
+
+    private CreationPlanRevision() { }
+
+    /** Editor turns use typed receipts (an empty list on the first turn). The directory wizard uses session continuation. */
+    static boolean inEditor(Open open) {
+        return "create".equals(open.action()) && open.dialogue() != null;
+    }
+
+    static void requireBlankEditor(Open open) {
+        VisualizationPlanValidator.text(open.draftRevision(), 160);
+        VisualizationPlanValidator.check(open.components() != null && open.components().isEmpty()
+                && open.targetId() == null && open.nativeEdit() == null && open.dashboardGrid() == null
+                && open.addableComponents() == null && open.route() == null);
+    }
+
+    static Plan read(ObjectMapper mapper, ObjectNode answer, String target, Plan prior) throws JsonProcessingException {
+        return read(mapper, answer, CreationSurface.of(target, null), prior);
+    }
+
+    static Plan read(ObjectMapper mapper, ObjectNode answer, CreationSurface surface, Plan prior) throws JsonProcessingException {
+        var requested = answer.remove("reflow");
+        var rows = answer.remove("authorRows");
+        if (requested != null && !requested.isBoolean()) throw new InvalidAnswer("reflow 必须是布尔值。");
+        boolean reflow = requested != null && requested.booleanValue() || rows != null && !rows.isEmpty();
+
+        var reuse = answer.remove("reuseContent");
+        if (reuse != null && !reuse.isBoolean()) throw new InvalidAnswer("reuseContent 必须是布尔值。");
+        if (reuse != null && reuse.booleanValue()) {
+            if (!CreationLayoutAgent.eligible(prior)) throw new InvalidAnswer("当前没有可复用的完整页面，请返回完整方案。");
+            answer.fieldNames().forEachRemaining(key -> {
+                if (!PRESENTATION.contains(key))
+                    throw new InvalidAnswer("复用内容时只返回要修改的页面属性。更换组件或绑定时请返回完整方案。");
+            });
+            if (!answer.has("name")) answer.put("name", prior.name());
+            if (!answer.has("layout")) answer.put("layout", prior.layout());
+            if (!answer.has("theme")) answer.put("theme", prior.theme());
+            if (!answer.has("fontSize") && prior.fontSize() != null) answer.put("fontSize", prior.fontSize());
+            answer.set("charts", mapper.valueToTree(prior.charts()));
+            answer.set("queries", mapper.valueToTree(prior.queries()));
+        }
+
+        // Only the layout agent can introduce placements. Preserve known ones by key for local edits.
+        for (var chart : answer.path("charts")) if (chart instanceof ObjectNode node) node.remove("slot");
+        for (var query : answer.path("queries")) if (query instanceof ObjectNode node) node.remove("row");
+        var content = mapper.treeToValue(answer, Plan.class);
+        return reflow || prior == null ? content : CreationLayoutAgent.reusePositions(surface, content, prior);
+    }
+
+    // Compare model references before decoding aliases, never field display names or database IDs.
+    static void normalizeBindings(ObjectNode answer) {
+        for (var chart : answer.path("charts")) {
+            if (!(chart instanceof ObjectNode node)) continue;
+            normalizeSort(node);
+            if (node.hasNonNull("limit")) {
+                var limit = node.get("limit");
+                if (!limit.isIntegralNumber() || !limit.canConvertToInt())
+                    throw new InvalidAnswer("图表 limit 需要填写整数。");
+            }
+        }
+    }
+
+    private static void normalizeSort(ObjectNode chart) {
+        var sort = chart.remove("sort");
+        if (sort == null || sort.isNull()) return;
+        String id = sort.path(sort.has("fieldId") ? "fieldId" : "field").textValue();
+        String order = sort.path("order").textValue();
+        if (sort.size() != 2 || id == null || order == null || !VisualizationPlanValidator.SORTS.contains(order))
+            throw new InvalidAnswer("请把 sort 写在需要排序的维度或指标中，值为 asc、desc 或 none。");
+        ObjectNode target = null;
+        for (String group : Set.of("dimensions", "metrics")) {
+            for (var binding : chart.path(group)) {
+                if (binding instanceof ObjectNode field && id.equals(field.path("fieldId").textValue())) {
+                    if (target != null || field.hasNonNull("sort") && !order.equals(field.path("sort").textValue()))
+                        throw new InvalidAnswer("排序字段有多个口径，请将 sort 直接写入目标字段。");
+                    target = field;
+                }
+            }
+        }
+        if (target == null) throw new InvalidAnswer("只能按本图已绑定的维度或指标排序。");
+        target.put("sort", order);
+    }
+}
