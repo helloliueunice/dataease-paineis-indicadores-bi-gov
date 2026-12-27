@@ -282,9 +282,9 @@ public final class MetadataTaskRegression {
             if (!system.equals(instructions))
                 throw new AssertionError("Model received instructions outside the task resource " + resource);
             if (i > 2) {
-                if (!system.contains("等值连接") || !system.contains("MANY_TO_ONE") || !system.contains("最多返回 100 条") || system.contains("table.description")
+                if (!system.contains("junções de igualdade") || !system.contains("MANY_TO_ONE") || !system.contains("no máximo 100") || system.contains("table.description")
                         || system.contains("请用英文回答") || !data.isArray() || data.size() != TABLES.size())
-                    throw new AssertionError("Expected dedicated Chinese equijoin instructions and the selected tables together");
+                    throw new AssertionError("Expected dedicated Portuguese equijoin instructions and the selected tables together");
                 for (int t = 0; t < TABLES.size(); t++)
                     if (!data.get(t).path("name").asText().equals(TABLES.get(t)))
                         throw new AssertionError("Missing physical table or extra metadata in relation input: " + data);
@@ -292,8 +292,8 @@ public final class MetadataTaskRegression {
                     throw new AssertionError("Metadata comments belong only in the input data");
                 continue;
             }
-            if (!system.contains("业务语义") || system.contains("MANY_TO_ONE"))
-                throw new AssertionError("Expected dedicated Chinese semantic instructions at the model");
+            if (!system.contains("semântica de negócio") || system.contains("MANY_TO_ONE"))
+                throw new AssertionError("Expected dedicated Portuguese semantic instructions at the model");
             boolean orders = i == 1;
             if (data.size() != 3 || data.path("metadata").size() != 3
                     || data.path("metadata").path("fields").size() != 1

@@ -82,7 +82,7 @@ public class LanguageSwitchRegression {
                     check(!validatorFactory.getValidator().validate(request).isEmpty());
                 }
             }
-            for (String[] pair : new String[][]{{" zh_CN ", "zh-CN"}, {"EN_us", "en"}, {"zh_TW", "tw"}, {"tw", "tw"}}) {
+            for (String[] pair : new String[][]{{" zh_CN ", "zh-CN"}, {"EN_us", "en"}, {"zh_TW", "tw"}, {"tw", "tw"}, {"pt", "pt-BR"}, {"pt_BR", "pt-BR"}, {"pt-PT", "pt-BR"}}) {
                 check(pair[1].equals(LanguageUtils.requireSupported(pair[0])));
             }
             reject("fr");

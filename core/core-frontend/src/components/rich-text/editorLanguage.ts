@@ -4,7 +4,7 @@ import { BUILTIN_LOCALES, requestLanguageTag, resolveLocale } from '@/utils/loca
 import { formatDataEaseBi, getResourceBaseUrl } from '@/utils/url'
 
 export const getEditorLanguage = () => {
-  // DataEase 内置的 TinyMCE 语言包使用 zh_CN、zh_TW、en_US。
+  // DataEase 内置的 TinyMCE 语言包使用 zh_CN、zh_TW、en_US、pt_BR。
   const locale = resolveLocale([unref(i18n?.global.locale)], BUILTIN_LOCALES)
   const language = requestLanguageTag(locale).replace('-', '_')
   return {

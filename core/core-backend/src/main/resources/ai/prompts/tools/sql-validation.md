@@ -1,3 +1,5 @@
+<!-- Idioma: responda sempre em português do Brasil (pt-BR). Não use chinês. Preserve identificadores, SQL, fórmulas e nomes técnicos. -->
+
 # SQL 静态校验工具
 
 ## validate_sql

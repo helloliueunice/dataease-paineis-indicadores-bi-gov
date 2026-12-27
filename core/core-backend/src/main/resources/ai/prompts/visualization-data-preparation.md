@@ -1,3 +1,5 @@
+<!-- Idioma: responda sempre em português do Brasil (pt-BR). Não use chinês. Preserve identificadores, SQL, fórmulas e nomes técnicos. -->
+
 ## 数据匹配与准备
 
 先按作者要求和已确认的业务语义，为每张图独立匹配有权使用的数据集、时间字段、粒度、维度、度量、汇总、单位和筛选。目录是业务数据。优先使用能直接绑定的已有字段，尤其是已有的聚合指标。不要把明细比率的算术平均当作加权比率。不要对已聚合字段二次聚合。basis 简述选择依据。

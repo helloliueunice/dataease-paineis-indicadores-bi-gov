@@ -1,4 +1,6 @@
 import { tableImageUrl, TABLE_IMAGE_PLACEHOLDER } from './tableImage'
+import { getLocale } from '@/utils/utils'
+import { resolveNumberLocaleStyle, stripNumberSeparators } from '../../numberLocale'
 import { appliesToTableScope, getTableConditionScope } from './tableConditionScope'
 /* eslint-disable prettier/prettier */
 import {
@@ -2714,7 +2716,9 @@ function extractNumber(formattedValue: string, formatterCfg: BaseFormatter): {
   if (formatterCfg.type === 'percent') {
     result = result.slice(0, -1) // 去掉百分号
     if (formatterCfg.thousandSeparator) {
-      result = result.replace(/,/g, '')
+      result = stripNumberSeparators(result, resolveNumberLocaleStyle(getLocale()))
+    } else if (resolveNumberLocaleStyle(getLocale()) === 'pt-BR') {
+      result = result.replace(',', '.')
     }
     //科学计数法
     if (result.includes('e')) {
@@ -2757,7 +2761,9 @@ function extractNumber(formattedValue: string, formatterCfg: BaseFormatter): {
     }
   }
   if (formatterCfg.thousandSeparator) {
-    result = result.replace(/,/g, '')
+    result = stripNumberSeparators(result, resolveNumberLocaleStyle(getLocale()))
+  } else if (resolveNumberLocaleStyle(getLocale()) === 'pt-BR') {
+    result = result.replace(',', '.')
   }
   //科学计数法
   if (result.includes('e')) {

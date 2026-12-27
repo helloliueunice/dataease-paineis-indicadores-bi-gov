@@ -1,3 +1,4 @@
+<p align="center"><a href="/README_pt-BR.md"><strong>Documentação em português do Brasil (pt-BR)</strong></a></p>
 <p align="center"><a href="https://dataease.io"><img src="https://dataease.oss-cn-hangzhou.aliyuncs.com/img/dataease-logo.png" alt="DataEase" width="300" /></a></p>
 <h3 align="center">人人可用的开源 BI 工具</h3>
 <p align="center">

@@ -129,6 +129,8 @@ final class DatasetSqlAuthorOutput {
         if ("zh".equals(locale.getLanguage())) {
             language = Set.of("TW", "HK", "MO").contains(locale.getCountry()) || "Hant".equals(locale.getScript())
                     ? Locale.TAIWAN : Locale.SIMPLIFIED_CHINESE;
+        } else if ("pt".equals(locale.getLanguage())) {
+            language = Locale.forLanguageTag("pt-BR");
         }
         return Translator.getForLocale(language, "i18n_ai_" + key, arguments);
     }

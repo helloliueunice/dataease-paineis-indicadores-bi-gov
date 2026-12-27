@@ -1,6 +1,8 @@
-用作者明确指定的条件或有效的登记关联连接两端。AI 生成和人工维护的登记关联都可使用。复合键的每一对字段用 AND 连接。需要保留起始表的所有行时使用 LEFT JOIN。
+<!-- Idioma: responda sempre em português do Brasil (pt-BR). Não use chinês. Preserve identificadores, SQL, fórmulas e nomes técnicos. -->
 
-图表使用明细时，按所需明细粒度返回维度和度量。作者要求分组汇总时，先核对关联后每行代表什么。下面的明细表按租户和事实 ID 先计数，再关联到事实表，使每笔事实的金额只计一次。
+Una os dois lados com a condição indicada explicitamente pelo autor ou com um relacionamento cadastrado válido. Relacionamentos gerados por IA e mantidos manualmente podem ser usados. Cada par de campos de uma chave composta é ligado por AND. Use LEFT JOIN quando for preciso preservar todas as linhas da tabela inicial.
+
+Quando o gráfico usar detalhe, devolva dimensões e métricas na granularidade pedida. Se o autor pedir resumo agrupado, confira primeiro o que cada linha representa depois do relacionamento. A tabela de detalhe abaixo conta primeiro por inquilino e ID do fato e só então se relaciona à tabela de fatos, para que o valor de cada fato seja contado uma única vez.
 
 ```sql
 SELECT f.group_key, SUM(f.amount) AS total, SUM(COALESCE(x.line_count, 0)) AS line_count
@@ -13,4 +15,4 @@ LEFT JOIN (
 GROUP BY f.group_key
 ```
 
-如果明细只用于判断是否存在匹配行，使用 EXISTS。不同事实可以有相同金额，用事实键区分它们。多对多关联需要先确认统计粒度或度量的分摊方式。
+Se o detalhe servir só para saber se existe linha correspondente, use EXISTS. Fatos diferentes podem ter o mesmo valor; use a chave do fato para distingui-los. Relacionamento muitos-para-muitos exige confirmar antes a granularidade estatística ou a forma de rateio da métrica.

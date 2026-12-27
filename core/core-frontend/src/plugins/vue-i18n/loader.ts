@@ -22,7 +22,7 @@ export const loadLocaleMessages = async (language: string, options: LocaleDropdo
     } catch {
       // A removed or unavailable custom pack must not prevent login or cause reload loops.
       locale = DEFAULT_LOCALE
-      messages = await import('../../locales/zh-CN')
+      messages = await import('../../locales/pt-BR')
     }
   } else {
     messages = await import(`../../locales/${locale}.ts`)

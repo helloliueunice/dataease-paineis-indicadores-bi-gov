@@ -67,7 +67,10 @@ function updateExample() {
     config.type === 'auto'
       ? sourceValue
       : Number(sourceValue.toFixed(config.decimalCount))
-  const result = config.thousandSeparator ? value.toLocaleString('en-US') : String(value)
+  const localeTag = ['pt-BR', 'pt', 'pt-PT'].includes(String(navigator.language))
+    ? 'pt-BR'
+    : 'en-US'
+  const result = config.thousandSeparator ? value.toLocaleString(localeTag) : String(value)
   const unitLabel = config.type === 'percent'
     ? ''
     : getUnitLabel(config.unitLanguage, config.unit)

@@ -1,0 +1,30 @@
+name: Portuguese (Brazil) checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pt-br:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check pt-BR locale completeness
+        run: node scripts/check-pt-br.cjs
+      - name: Install frontend test tooling
+        working-directory: core/core-frontend
+        run: npm install --ignore-scripts --no-audit --no-fund esbuild
+      - name: Run pt-BR locale and number-format tests
+        working-directory: core/core-frontend
+        run: |
+          node --test tests/pt-br-locale/regression.mjs
+          node --test tests/pt-br-number-format/regression.mjs

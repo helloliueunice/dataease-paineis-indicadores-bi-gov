@@ -1,3 +1,5 @@
+<!-- Idioma: responda sempre em português do Brasil (pt-BR). Não use chinês. Preserve identificadores, SQL, fórmulas e nomes técnicos. -->
+
 # 数据集 SQL 工具
 
 ## read_sql_guide

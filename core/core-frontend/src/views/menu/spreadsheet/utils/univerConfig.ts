@@ -38,6 +38,7 @@ import { DataEaseSlashCellPlugin } from '../plugins/DataEaseSlashCellPlugin'
 import { DataEaseToolbarUIPlugin } from '../plugins/DataEaseToolbarUIPlugin'
 import {
   DataEaseToolbarUIEnUS,
+  DataEaseToolbarUIPtBR,
   DataEaseToolbarUIZhCN,
   DataEaseToolbarUIZhTW
 } from '../plugins/DataEaseToolbarUIPlugin/locales'
@@ -124,6 +125,31 @@ import SheetsTableUIEnUS from '@univerjs/sheets-table-ui/locale/en-US'
 import SheetsUIEnUS from '@univerjs/sheets-ui/locale/en-US'
 import SheetsEnUS from '@univerjs/sheets/locale/en-US'
 import UIEnUS from '@univerjs/ui/locale/en-US'
+
+import DataValidationPtBR from '@univerjs/data-validation/locale/pt-BR'
+import DesignPtBR from '@univerjs/design/locale/pt-BR'
+import DocsUIPtBR from '@univerjs/docs-ui/locale/pt-BR'
+import EngineFormulaPtBR from '@univerjs/engine-formula/locale/pt-BR'
+import FindReplacePtBR from '@univerjs/find-replace/locale/pt-BR'
+import SheetsConditionalFormattingPtBR from '@univerjs/sheets-conditional-formatting/locale/pt-BR'
+import SheetsConditionalFormattingUIPtBR from '@univerjs/sheets-conditional-formatting-ui/locale/pt-BR'
+import SheetsCrosshairHighlightPtBR from '@univerjs/sheets-crosshair-highlight/locale/pt-BR'
+import SheetsDataValidationPtBR from '@univerjs/sheets-data-validation/locale/pt-BR'
+import SheetsDataValidationUIPtBR from '@univerjs/sheets-data-validation-ui/locale/pt-BR'
+import SheetsFilterPtBR from '@univerjs/sheets-filter/locale/pt-BR'
+import SheetsFilterUIPtBR from '@univerjs/sheets-filter-ui/locale/pt-BR'
+import SheetsFormulaUIPtBR from '@univerjs/sheets-formula-ui/locale/pt-BR'
+import SheetsFormulaPtBR from '@univerjs/sheets-formula/locale/pt-BR'
+import SheetsHyperLinkPtBR from '@univerjs/sheets-hyper-link/locale/pt-BR'
+import SheetsHyperLinkUIPtBR from '@univerjs/sheets-hyper-link-ui/locale/pt-BR'
+import SheetsNoteUIPtBR from '@univerjs/sheets-note-ui/locale/pt-BR'
+import SheetsNumfmtUIPtBR from '@univerjs/sheets-numfmt-ui/locale/pt-BR'
+import SheetsSortUIPtBR from '@univerjs/sheets-sort-ui/locale/pt-BR'
+import SheetsTablePtBR from '@univerjs/sheets-table/locale/pt-BR'
+import SheetsTableUIPtBR from '@univerjs/sheets-table-ui/locale/pt-BR'
+import SheetsUIPtBR from '@univerjs/sheets-ui/locale/pt-BR'
+import SheetsPtBR from '@univerjs/sheets/locale/pt-BR'
+import UIPtBR from '@univerjs/ui/locale/pt-BR'
 
 import '@univerjs/design/lib/index.css'
 import '@univerjs/ui/lib/index.css'
@@ -231,6 +257,33 @@ const LOCALES_MAP = {
     SheetsTableUIZhTW,
     SheetsCrosshairHighlightZhTW,
     DataEaseToolbarUIZhTW
+  ),
+  [LocaleType.PT_BR]: mergeLocales(
+    DataValidationPtBR,
+    DesignPtBR,
+    UIPtBR,
+    DocsUIPtBR,
+    SheetsPtBR,
+    SheetsUIPtBR,
+    SheetsFormulaUIPtBR,
+    SheetsFormulaPtBR,
+    EngineFormulaPtBR,
+    SheetsNumfmtUIPtBR,
+    SheetsFilterPtBR,
+    SheetsFilterUIPtBR,
+    SheetsConditionalFormattingPtBR,
+    SheetsConditionalFormattingUIPtBR,
+    SheetsDataValidationPtBR,
+    SheetsDataValidationUIPtBR,
+    SheetsSortUIPtBR,
+    FindReplacePtBR,
+    SheetsNoteUIPtBR,
+    SheetsHyperLinkPtBR,
+    SheetsHyperLinkUIPtBR,
+    SheetsTablePtBR,
+    SheetsTableUIPtBR,
+    SheetsCrosshairHighlightPtBR,
+    DataEaseToolbarUIPtBR
   )
 }
 /**
@@ -253,6 +306,14 @@ export function createUniverInstance(
     localeType = LocaleType.EN_US
   } else if (locale === 'zh-TW' || locale === 'zh_TW' || locale === 'tw') {
     localeType = LocaleType.ZH_TW
+  } else if (
+    locale === 'pt-BR' ||
+    locale === 'pt_BR' ||
+    locale === 'pt' ||
+    locale === 'pt-PT' ||
+    locale === 'pt_PT'
+  ) {
+    localeType = LocaleType.PT_BR
   }
 
   const univer = new Univer({

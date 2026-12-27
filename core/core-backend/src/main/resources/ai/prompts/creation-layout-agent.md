@@ -1,3 +1,5 @@
+<!-- Idioma: responda sempre em português do Brasil (pt-BR). Não use chinês. Preserve identificadores, SQL, fórmulas e nomes técnicos. -->
+
 # DataEase 整页布局规划
 
 <!-- markdownlint-configure-file

@@ -4,13 +4,15 @@ import type { LocaleDropdownType } from 'types/localeDropdown'
 import zhCn from 'element-plus-secondary/es/locale/lang/zh-cn'
 import en from 'element-plus-secondary/es/locale/lang/en'
 import tw from 'element-plus-secondary/es/locale/lang/zh-tw'
+import ptBr from 'element-plus-secondary/es/locale/lang/pt-br'
 import { getLocale } from '@/utils/utils'
 import request from '@/config/axios'
 import { setSupportedLocales } from '@/utils/locale'
 const elLocaleMap = {
   'zh-CN': zhCn,
   en: en,
-  tw: tw
+  tw: tw,
+  'pt-BR': ptBr
 }
 interface LocaleState {
   customLoaded: boolean
@@ -29,12 +31,16 @@ export const useLocaleStore = defineStore('locales', {
       // 多语言
       localeMap: [
         {
-          lang: 'zh-CN',
-          name: '简体中文'
+          lang: 'pt-BR',
+          name: 'Português (Brasil)'
         },
         {
           lang: 'en',
           name: 'English'
+        },
+        {
+          lang: 'zh-CN',
+          name: '简体中文'
         },
         {
           lang: 'tw',
@@ -71,11 +77,11 @@ export const useLocaleStore = defineStore('locales', {
   actions: {
     setCurrentLocale(localeMap: LocaleDropdownType) {
       this.currentLocale.lang = localeMap?.lang
-      this.currentLocale.elLocale = elLocaleMap[localeMap?.lang] || zhCn
+      this.currentLocale.elLocale = elLocaleMap[localeMap?.lang] || ptBr
     },
     setLang(language: string) {
       this.currentLocale.lang = language
-      this.currentLocale.elLocale = elLocaleMap[language] || zhCn
+      this.currentLocale.elLocale = elLocaleMap[language] || ptBr
     }
   }
 })

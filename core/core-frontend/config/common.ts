@@ -119,6 +119,7 @@ export default {
       'element-plus-secondary/es/components/**/style/css',
       'element-plus-secondary/es/locale/lang/zh-cn',
       'element-plus-secondary/es/locale/lang/en',
+      'element-plus-secondary/es/locale/lang/pt-br',
       '@vueuse/core',
       'axios'
     ]

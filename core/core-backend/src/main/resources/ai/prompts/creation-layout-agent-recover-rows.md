@@ -1,3 +1,5 @@
+<!-- Idioma: responda sempre em português do Brasil (pt-BR). Não use chinês. Preserve identificadores, SQL, fórmulas e nomes técnicos. -->
+
 ## 核对作者原话
 
 authorRows 仅记录明确要求，未指定时为 []。回看 request，按当前目录核对 rowHints 的对象和数量，保留引文、行号和宽度要求，补齐遗漏。

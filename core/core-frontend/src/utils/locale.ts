@@ -1,8 +1,8 @@
-export const DEFAULT_LOCALE = 'zh-CN'
-const requestLanguageTags: Record<string, string> = { en: 'en-US', tw: 'zh-TW' }
+export const DEFAULT_LOCALE = 'pt-BR'
+const requestLanguageTags: Record<string, string> = { en: 'en-US', tw: 'zh-TW', 'pt-BR': 'pt-BR' }
 export const requestLanguageTag = (locale: string) => requestLanguageTags[locale] || locale
 
-export const BUILTIN_LOCALES = ['zh-CN', 'en', 'tw']
+export const BUILTIN_LOCALES = ['pt-BR', 'zh-CN', 'en', 'tw']
 let supportedLocales = [...BUILTIN_LOCALES]
 
 export const setSupportedLocales = (languages: string[]) => {
@@ -24,7 +24,10 @@ const LANGUAGE_ALIASES: Record<string, string> = {
   'zh-hk': 'tw',
   'zh-mo': 'tw',
   'en-us': 'en',
-  'en-gb': 'en'
+  'en-gb': 'en',
+  pt: 'pt-BR',
+  'pt-br': 'pt-BR',
+  'pt-pt': 'pt-BR'
 }
 
 // Explicit changes only accept supported identifiers or known aliases.
@@ -59,6 +62,8 @@ export const matchLocale = (
       : 'zh-CN'
   } else if (parts[0] === 'en') {
     alias = 'en'
+  } else if (parts[0] === 'pt') {
+    alias = 'pt-BR'
   }
   if (alias && supported.includes(alias)) return alias
   // Match a regional browser preference to an available base language.
@@ -71,4 +76,10 @@ export const resolveLocale = (candidates: unknown[], supported = supportedLocale
     if (match) return match
   }
   return DEFAULT_LOCALE
+}
+
+export const isBrazilianLocale = (locale?: string) => {
+  if (!locale) return false
+  const tag = normalizeTag(locale)
+  return tag === 'pt' || tag === 'pt-br' || tag === 'pt-pt' || tag.startsWith('pt-')
 }

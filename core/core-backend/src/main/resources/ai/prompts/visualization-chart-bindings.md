@@ -1,3 +1,5 @@
+<!-- Idioma: responda sempre em português do Brasil (pt-BR). Não use chinês. Preserve identificadores, SQL, fórmulas e nomes técnicos. -->
+
 ## 图表方案及数据口径
 
 图表示例为 {"key":"c1","title":"...","type":"bar","datasetId":"D1","dimensions":[{"fieldId":"D1F1"}],"metrics":[{"fieldId":"D1F2","aggregation":"sum","unit":"元"}],"filters":[{"fieldId":"D1F3","operator":"eq","values":["paid"]}],"basis":"...","questions":[]}。datasetId、fieldId 使用本轮授权目录的确切别名。字段类型 0 为文本，1 为时间，2/3 为数值，4 为布尔，5 为地理，7 为 URL。basis 说明已核实的数据来源、指标、聚合、时间粒度、筛选、单位及选择依据。数据集中的实际定义优先于补充的已确认含义。不要用物理名称跨数据集匹配。每个缺少的业务口径只问一次。

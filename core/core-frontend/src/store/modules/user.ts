@@ -33,7 +33,7 @@ export const userStore = defineStore('user', {
       uid: null,
       name: null,
       oid: null,
-      language: 'zh-CN',
+      language: 'pt-BR',
       exp: null,
       time: null,
       proxyInfo: {

@@ -20,7 +20,7 @@ public class DeI18nMessageConfig {
     @Bean
     public LocaleResolver localeResolver() {
         AcceptHeaderLocaleResolver localeResolver = new AcceptHeaderLocaleResolver();
-        localeResolver.setDefaultLocale(Locale.CHINA);
+        localeResolver.setDefaultLocale(Locale.forLanguageTag("pt-BR"));
         return localeResolver;
     }
 

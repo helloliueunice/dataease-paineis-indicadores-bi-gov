@@ -13,10 +13,13 @@ import java.util.regex.Pattern;
 /** Shared language options and validation for explicit language changes. */
 public final class LanguageUtils {
     private static final Pattern CUSTOM_FRONT_FILE = Pattern.compile("^custom_(.+)_front_(.+)\\.js$");
-    private static final Map<String, String> BUILTINS = Map.of("zh-cn", "zh-CN", "en", "en", "tw", "tw");
-    private static final Map<String, String> ALIASES = Map.of(
-            "zh", "zh-CN", "zh-hans", "zh-CN", "zh-hant", "tw",
-            "zh-tw", "tw", "zh-hk", "tw", "zh-mo", "tw", "en-us", "en", "en-gb", "en");
+    private static final Map<String, String> BUILTINS = Map.of(
+            "zh-cn", "zh-CN", "en", "en", "tw", "tw", "pt-br", "pt-BR");
+    private static final Map<String, String> ALIASES = Map.ofEntries(
+            Map.entry("zh", "zh-CN"), Map.entry("zh-hans", "zh-CN"), Map.entry("zh-hant", "tw"),
+            Map.entry("zh-tw", "tw"), Map.entry("zh-hk", "tw"), Map.entry("zh-mo", "tw"),
+            Map.entry("en-us", "en"), Map.entry("en-gb", "en"),
+            Map.entry("pt", "pt-BR"), Map.entry("pt-pt", "pt-BR"));
 
     private LanguageUtils() {
     }

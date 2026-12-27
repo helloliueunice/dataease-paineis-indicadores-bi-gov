@@ -1,6 +1,11 @@
 import { find, merge } from 'lodash-es'
 import { useI18n } from '@/hooks/web/useI18n'
 import { getLocale } from '@/utils/utils'
+import {
+  applyNumberSeparators,
+  resolveNumberLocaleStyle,
+  usesBrazilianNumberFormat
+} from './numberLocale'
 
 const { t } = useI18n()
 
@@ -13,6 +18,7 @@ const parseChartConfig = <T>(value: T | JSONString<T>): T => {
 }
 
 export const isEnLocal = !['zh', 'zh-cn', 'zh-CN', 'tw'].includes(getLocale())
+export const isPtBrLocal = usesBrazilianNumberFormat(getLocale())
 
 export const formatterItem = {
   type: 'auto', // auto,value,percent
@@ -146,12 +152,11 @@ function transSeparatorAndSuffix(value, formatter) {
   if (str.match(/^(\d)(\.\d)?e-(\d)/)) {
     str = value.toFixed(18).replace(/\.?0+$/, '')
   }
-  if (formatter.thousandSeparator) {
-    const thousandsReg = /(\d)(?=(\d{3})+$)/g
-    const numArr = str.split('.')
-    numArr[0] = numArr[0].replace(thousandsReg, '$1,')
-    str = numArr.join('.')
-  }
+  const style = resolveNumberLocaleStyle(
+    getLocale(),
+    formatter.numberLocale || formatter.decimalSeparator
+  )
+  str = applyNumberSeparators(str, !!formatter.thousandSeparator, style)
   return str + formattedUnit(formatter)
 }
 

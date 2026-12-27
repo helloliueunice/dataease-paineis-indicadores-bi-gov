@@ -11,6 +11,7 @@ on:
 jobs:
   llm-code-review:
     runs-on: ubuntu-latest
+    if: ${{ secrets.FIT2CLOUDRD_LLM_CODE_REVIEW_TOKEN != '' && secrets.ALIYUN_LLM_API_KEY != '' }}
     steps:
       - uses: fit2cloud/LLM-CodeReview-Action@main
         env:

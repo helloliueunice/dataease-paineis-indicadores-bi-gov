@@ -1,32 +1,34 @@
-## 由仪表板传入筛选值
+<!-- Idioma: responda sempre em português do Brasil (pt-BR). Não use chinês. Preserve identificadores, SQL, fórmulas e nomes técnicos. -->
 
-由仪表板传入账户时，将已核对的列放在比较符左侧，右侧使用作者指定的参数名。需要自行命名时取独立名称，如 account。新建筛选条件时，将完整条件写在一个单行块内。
+## Valor de filtro enviado pelo painel
+
+Quando o painel enviar a conta, coloque a coluna já conferida à esquerda do comparador e, à direita, o nome de parâmetro indicado pelo autor. Se precisar nomear, use um nome independente, como account. Ao criar a condição de filtro, escreva a condição completa em um único bloco de uma linha.
 
 ```sql
 SELECT u.account FROM users u
 WHERE $DE_PARAM{u.account = $[account]}
 ```
 
-每个可选条件单独分块。普通运行中，缺少输入的块按真处理。用 OR 连接时，一个缺值块就能让整组条件为真。
+Cada condição opcional fica em um bloco separado. Na execução comum, um bloco sem entrada é tratado como verdadeiro. Se as condições forem ligadas por OR, um único bloco sem valor pode tornar verdadeiro o grupo inteiro.
 
-固定值直接比较。仪表板动态传值时保留占位符。助手预览沿用编辑器的「参数设置」，有默认值时使用默认值，缺值时跳过相应条件。
+Valor fixo é comparado diretamente. Quando o painel envia valor dinâmico, preserve o placeholder. A pré-visualização do assistente segue a "configuração de parâmetros" do editor: usa o valor padrão quando existir e, se faltar valor, pula a condição correspondente.
 
-## 修改已有参数
+## Alterar parâmetro existente
 
-从 sqlBasis 沿用相关参数名，以便复用已有配置。若草稿已经用旧式仪表板参数，新增参数也沿用该写法，系统变量直接放在比较条件里。
+Reutilize em sqlBasis os nomes de parâmetro relacionados, para aproveitar a configuração já existente. Se o rascunho já usar parâmetro antigo de painel, o parâmetro novo segue a mesma escrita; variáveis de sistema entram direto na condição de comparação.
 
 ```sql
 SELECT u.account FROM users u
 WHERE u.account = ${account}
 ```
 
-## 使用当前身份或自定义系统变量
+## Usar a identidade atual ou variável de sistema personalizada
 
-例如「查询当前登录账户的信息」，用实际存储登录账号的列与账号系统变量比较。如果 systemVariableNames 含有显示名「账号」，可写为
+Por exemplo, em "consultar as informações da conta conectada", compare a coluna que realmente armazena a conta de login com a variável de sistema da conta. Se systemVariableNames contiver o nome de exibição "账号", pode escrever
 
 ```sql
 SELECT u.account FROM users u
 WHERE $DE_PARAM{u.account = $f2cde[账号]}
 ```
 
-其他系统变量也使用 systemVariableNames 中的准确显示名。找不到对应项时，请作者确认编辑器中显示的名称。编辑器负责将显示名映射为运行标识，变量值由 DataEase 在运行时解析。
+As demais variáveis de sistema também usam o nome de exibição exato em systemVariableNames. Se não houver item correspondente, peça ao autor para confirmar o nome mostrado no editor. O editor mapeia o nome de exibição para o identificador de execução; o valor da variável é resolvido pelo DataEase em tempo de execução.

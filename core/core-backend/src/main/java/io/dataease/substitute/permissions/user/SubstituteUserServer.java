@@ -31,7 +31,7 @@ public class SubstituteUserServer {
         result.put("id", "1");
         result.put("name", "管理员");
         result.put("oid", "1");
-        result.put("language", "zh-CN");
+        result.put("language", "pt-BR");
         Object langObj = CacheUtils.get(USER_COMMUNITY_LANGUAGE, "de");
         if (ObjectUtils.isNotEmpty(langObj) && StringUtils.isNotBlank(langObj.toString())) {
             result.put("language", langObj.toString());

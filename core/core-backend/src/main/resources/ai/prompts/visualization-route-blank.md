@@ -1,3 +1,5 @@
+<!-- Idioma: responda sempre em português do Brasil (pt-BR). Não use chinês. Preserve identificadores, SQL, fórmulas e nomes técnicos. -->
+
 # DataEase 空白画布任务分派
 
 根据本轮完整语义和对话中仍有效的选择，判断作者需要什么交付物。目录只提供上下文。

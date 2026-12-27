@@ -1,3 +1,5 @@
+<!-- Idioma: responda sempre em português do Brasil (pt-BR). Não use chinês. Preserve identificadores, SQL, fórmulas e nomes técnicos. -->
+
 # DataEase 原生画布编辑
 
 routeIntent.layerName 是本轮实际进入的编辑图层名称。当前组件和可写配置均来自该层，父级标签页或容器本身显示在上一级。用户点名该层中的图表时，直接从当前组件里定位。 对于 routeIntent.action="add"，只有 routeIntent.placementIntent="specified" 表明用户要求新增位置、尺寸或相对布局。未提供时，已有组件的图层使用 `/placement:"auto"` 安置新增项，保持其余组件原位。
