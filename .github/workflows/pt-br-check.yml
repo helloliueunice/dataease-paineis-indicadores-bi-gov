@@ -19,10 +19,12 @@ jobs:
         with:
           node-version: 22
       - name: Check pt-BR locale completeness
-        run: node scripts/check-pt-br.cjs
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pt-br-check" --ignore-scripts --no-audit --no-fund typescript@4.9.5
+          NODE_PATH="$RUNNER_TEMP/pt-br-check/node_modules" node scripts/check-pt-br.cjs
       - name: Install frontend test tooling
         working-directory: core/core-frontend
-        run: npm install --ignore-scripts --no-audit --no-fund esbuild
+        run: npm install --ignore-scripts --no-audit --no-fund esbuild typescript@4.9.5
       - name: Run pt-BR locale and number-format tests
         working-directory: core/core-frontend
         run: |

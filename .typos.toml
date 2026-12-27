@@ -106,4 +106,17 @@ extend-ignore-re = [
 ]
 
 [files]
-extend-exclude = ["mapFiles/**", "docs"]
+extend-exclude = [
+    "mapFiles/**",
+    "docs",
+    "README_pt-BR.md",
+    "scripts/check-pt-br.cjs",
+    "core/core-frontend/src/locales/pt-BR.ts",
+    "core/core-frontend/src/locales/authoring/pt-BR.ts",
+    "core/core-frontend/src/views/menu/spreadsheet/plugins/DataEaseToolbarUIPlugin/locales/pt-BR.ts",
+    "core/core-frontend/src/views/menu/system/report/deliveryLocale.ts",
+    "core/core-frontend/public/tinymce-dataease-private/langs/pt_BR.js",
+    "core/core-backend/src/main/resources/i18n/core.properties",
+    "core/core-backend/src/main/resources/i18n/core_pt_BR.properties",
+    "core/core-backend/src/main/resources/ai/prompts/**",
+]

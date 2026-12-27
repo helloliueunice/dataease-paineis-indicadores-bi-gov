@@ -4,7 +4,8 @@ const path = require('node:path')
 
 const root = path.resolve(__dirname, '..')
 const frontend = path.join(root, 'core/core-frontend')
-const ts = require(require.resolve('typescript', { paths: [frontend] }))
+const tsPaths = [frontend, ...(process.env.NODE_PATH || '').split(path.delimiter).filter(Boolean)]
+const ts = require(require.resolve('typescript', { paths: tsPaths }))
 const issues = []
 
 function read(file) {
