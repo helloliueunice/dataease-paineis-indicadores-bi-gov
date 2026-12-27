@@ -31,8 +31,16 @@ export const applyNumberSeparators = (
   if (negative) str = str.slice(1)
   const parts = str.split('.')
   if (thousandSeparator) {
-    const thousandsReg = /(\d)(?=(\d{3})+$)/g
-    parts[0] = parts[0].replace(thousandsReg, '$1' + thousandSeparatorChar(style))
+    const sign = parts[0].startsWith('-') ? '-' : ''
+    const digits = sign ? parts[0].slice(1) : parts[0]
+    const separator = thousandSeparatorChar(style)
+    let grouped = ''
+    for (let i = 0; i < digits.length; i++) {
+      const remaining = digits.length - i
+      if (i > 0 && remaining % 3 === 0) grouped += separator
+      grouped += digits[i]
+    }
+    parts[0] = sign + grouped
   }
   const joined =
     parts.length > 1 ? parts[0] + decimalSeparatorChar(style) + parts.slice(1).join('') : parts[0]

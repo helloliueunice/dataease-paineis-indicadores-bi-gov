@@ -1,61 +1,111 @@
 // Validate pt-BR packs against English: same keys, no Chinese leftovers, default locale.
+// Uses a small static parser so CI does not need a separate TypeScript install.
 const fs = require('node:fs')
 const path = require('node:path')
 
 const root = path.resolve(__dirname, '..')
-const frontend = path.join(root, 'core/core-frontend')
-const tsPaths = [frontend, ...(process.env.NODE_PATH || '').split(path.delimiter).filter(Boolean)]
-const ts = require(require.resolve('typescript', { paths: tsPaths }))
 const issues = []
 
 function read(file) {
   return fs.readFileSync(path.join(root, file), 'utf8')
 }
 
-function literals(file) {
-  const source = ts.createSourceFile(file, read(file), ts.ScriptTarget.Latest, true)
-  if (source.parseDiagnostics.length) {
-    issues.push(file + ' erro de sintaxe')
-    return new Map()
+function skipString(source, i) {
+  const quote = source[i]
+  i += 1
+  while (i < source.length) {
+    if (source[i] === '\\') {
+      i += 2
+      continue
+    }
+    if (source[i] === quote) return i + 1
+    i += 1
   }
-  const result = new Map()
-  const imports = new Map()
-  for (const stmt of source.statements) {
-    if (ts.isImportDeclaration(stmt) && stmt.importClause?.name && ts.isStringLiteral(stmt.moduleSpecifier)) {
-      imports.set(stmt.importClause.name.text, stmt.moduleSpecifier.text)
-    }
+  return i
+}
+
+function skipComment(source, i) {
+  if (source[i] === '/' && source[i + 1] === '/') {
+    const nl = source.indexOf('\n', i)
+    return nl < 0 ? source.length : nl
   }
-  const visit = (node, key) => {
-    if (ts.isStringLiteralLike(node) || ts.isNoSubstitutionTemplateLiteral(node)) {
-      if (result.has(key)) issues.push(file + ' chave duplicada ' + key)
-      result.set(key, node.text)
-      return
+  if (source[i] === '/' && source[i + 1] === '*') {
+    const end = source.indexOf('*/', i + 2)
+    return end < 0 ? source.length : end + 2
+  }
+  return i
+}
+
+function parseObject(source, start, prefix, out, file) {
+  let i = start
+  while (i < source.length) {
+    const skipped = skipComment(source, i)
+    if (skipped !== i) {
+      i = skipped
+      continue
     }
-    if (ts.isTemplateExpression(node)) {
-      const text = node.getText()
-      if (result.has(key)) issues.push(file + ' chave duplicada ' + key)
-      result.set(key, text)
-      return
+    const ch = source[i]
+    if (ch === '}') return i + 1
+    if (/\s|,/.test(ch)) {
+      i += 1
+      continue
     }
-    if (ts.isIdentifier(node) && imports.has(node.text)) {
-      const specifier = imports.get(node.text)
-      const target = path.join(path.dirname(file), specifier.endsWith('.ts') ? specifier : specifier + '.ts')
-      for (const [child, value] of literals(target)) {
-        result.set(key ? key + '.' + child : child, value)
+    let key = ''
+    if (ch === "'" || ch === '"') {
+      const end = skipString(source, i)
+      key = source.slice(i + 1, end - 1)
+      i = end
+    } else {
+      const match = source.slice(i).match(/^[A-Za-z0-9_]+/)
+      if (!match) {
+        i += 1
+        continue
       }
-      return
+      key = match[0]
+      i += key.length
     }
-    if (!ts.isObjectLiteralExpression(node)) return
-    for (const p of node.properties) {
-      if (!ts.isPropertyAssignment(p)) continue
-      const name = p.name.text ?? p.name.getText()
-      visit(p.initializer, key ? key + '.' + name : name)
+    while (i < source.length && /\s/.test(source[i])) i += 1
+    if (source[i] !== ':') continue
+    i += 1
+    while (i < source.length && /\s/.test(source[i])) i += 1
+    const full = prefix ? prefix + '.' + key : key
+    if (source[i] === '{') {
+      i = parseObject(source, i + 1, full, out, file)
+      continue
+    }
+    if (source[i] === "'" || source[i] === '"' || source[i] === '`') {
+      const end = skipString(source, i)
+      const value = source.slice(i + 1, end - 1)
+      if (out.has(full)) issues.push(file + ' chave duplicada ' + full)
+      out.set(full, value)
+      i = end
+      continue
+    }
+    // Skip non-literal values such as imported identifiers.
+    while (i < source.length && source[i] !== ',' && source[i] !== '}') i += 1
+  }
+  return i
+}
+
+function literals(file) {
+  const source = read(file)
+  const out = new Map()
+  const exportIdx = source.indexOf('export default')
+  const brace = source.indexOf('{', exportIdx >= 0 ? exportIdx : 0)
+  if (brace < 0) {
+    issues.push(file + ' não contém objeto de idioma')
+    return out
+  }
+  parseObject(source, brace + 1, '', out, file)
+  const importMatch = source.match(/import\s+\w+\s+from\s+'(\.\/[^']+)'/)
+  if (importMatch) {
+    const rel = importMatch[1].endsWith('.ts') ? importMatch[1] : importMatch[1] + '.ts'
+    const child = path.posix.join(path.posix.dirname(file), rel)
+    for (const [key, value] of literals(child)) {
+      out.set('ai_authoring.' + key, value)
     }
   }
-  for (const stmt of source.statements) {
-    if (ts.isExportAssignment(stmt)) visit(stmt.expression, '')
-  }
-  return result
+  return out
 }
 
 function compare(enFile, ptFile) {

@@ -1,13 +1,8 @@
-// Run with: node --test tests/pt-br-locale/regression.mjs
+// Run with: node --experimental-strip-types --test tests/pt-br-locale/regression.mjs
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { transformSync } from 'esbuild'
 
-const file = new URL('../../src/utils/locale.ts', import.meta.url)
-const { code } = transformSync(readFileSync(file, 'utf8'), { loader: 'ts', format: 'esm' })
-const moduleUrl = 'data:text/javascript;base64,' + Buffer.from(code).toString('base64')
-const locale = await import(moduleUrl)
+const locale = await import('../../src/utils/locale.ts')
 
 test('defaults the interface language to pt-BR', () => {
   assert.equal(locale.DEFAULT_LOCALE, 'pt-BR')
